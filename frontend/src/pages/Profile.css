@@ -1,0 +1,123 @@
+.profile-page {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.profile-page h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--text-color);
+  margin-bottom: 2rem;
+}
+
+.profile-card {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.profile-info h3 {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.profile-info p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+  margin-top: 1rem;
+}
+
+.profile-form-grid .form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-form-grid .form-row.checkbox {
+  grid-column: span 2;
+}
+
+.profile-form-grid label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.profile-form-grid input[type="text"],
+.profile-form-grid input[type="email"],
+.profile-form-grid input[type="number"] {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.profile-time-inline {
+  display: flex;
+  gap: 8px;
+}
+
+.profile-time-inline .time-select,
+.profile-time-inline select.time-select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.profile-error {
+  color: #a00;
+  margin-top: 12px;
+}
+
+.profile-success {
+  color: #0b6a2b;
+  background: #e6f4ea;
+  border: 1px solid #b7e1c1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-top: 12px;
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+}
+
+.profile-actions button {
+  padding: 0.8rem 1.5rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.profile-actions button:hover {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+}

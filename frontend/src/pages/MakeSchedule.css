@@ -1,0 +1,477 @@
+/* General layout */
+.make-schedule-container {
+  padding: 20px 40px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.page-title {
+  color: #1f6b45;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.make-schedule-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+}
+
+/* LEFT SIDE — Topics */
+.study-topics-card {
+  background: #213f2e;
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px 25px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #2c5942;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.card-header h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.topic-count {
+  background: #3a5547;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.card-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  max-height: 60vh;
+}
+
+/* Filter bar */
+.topics-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.topics-filter-bar .filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cfe3d7;
+}
+.topics-filter-bar select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background: #282a3d;
+  color: #fff;
+}
+.topics-filter-bar .sort-toggle {
+  color: #cfe3d7;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Empty state */
+.no-topics {
+  text-align: center;
+  color: #bbb;
+  margin-top: 50px;
+}
+
+.no-topics i {
+  font-size: 40px;
+  color: #a5c9a1;
+  margin-bottom: 10px;
+}
+
+/* Topic List */
+.topic-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.topic-list li {
+  background: #2c4b38;
+  margin: 10px 0;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topic-list li strong {
+  color: #f4b942;
+}
+
+.topic-left {
+  display: flex;
+  align-items: center;
+}
+
+.topic-sep {
+  color: #a8c8b6;
+  margin: 0 6px;
+}
+
+/* Difficulty badges */
+.topic-difficulty {
+  margin-left: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.badge-easy {
+  background: #daf5e9;
+  color: #136b3a;
+}
+.badge-medium {
+  background: #fff3cd;
+  color: #7a5a00;
+}
+.badge-hard {
+  background: #fde2e2;
+  color: #a12828;
+}
+
+/* Exam date label */
+.topic-exam-date {
+  margin-left: 10px;
+  font-size: 0.8rem;
+  color: #cfe3d7;
+}
+
+.delete-topic-btn {
+  background: transparent;
+  border: 2px solid #e37b7b;
+  color: #e37b7b;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.delete-topic-btn:hover {
+  background: #e37b7b;
+  color: #2c4b38;
+}
+
+.edit-topic-btn {
+  background: transparent;
+  border: 2px solid #f4b942;
+  color: #f4b942;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.edit-topic-btn:hover {
+  background: #f4b942;
+  color: #213f2e;
+}
+
+.edit-topic-input {
+  background: #1f2937;
+  color: #fff;
+  border: 1px solid #394453;
+  border-radius: 6px;
+  padding: 6px 8px;
+  min-width: 220px;
+}
+
+.save-topic-btn {
+  background: #1f6b45;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+.cancel-edit-btn {
+  background: transparent;
+  color: #ddd;
+  border: 1px solid #555;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* RIGHT SIDE — Tools */
+.ai-tools-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Buttons row */
+.top-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.add-topic-btn {
+  background: white;
+  border: 2px solid #1f6b45;
+  color: #1f6b45;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.add-topic-btn:hover {
+  background: #1f6b45;
+  color: white;
+}
+
+.generate-ai-btn {
+  background: #f4b942;
+  border: none;
+  color: #213f2e;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.generate-ai-btn:hover {
+  background: #ffce55;
+}
+
+/* Add Topic Form */
+.add-topic-form {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.add-topic-form select,
+.add-topic-form input[type="text"],
+.add-topic-form input[type="date"] {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: none;
+  background: #282a3d;
+  color: #fff;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+/* Extract Topics Card */
+.extract-card {
+  background: linear-gradient(to bottom right, #5a5c76, #3b3d54);
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.extract-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.extract-card p {
+  color: #ddd;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+/* Subject dropdown */
+.subject-selector {
+  margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.subject-selector label {
+  display: block;
+  grid-column: 1 / -1; /* span both columns */
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.subject-selector select {
+  width: 100%;
+  grid-column: 1 / 2;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: none;
+  background: #282a3d;
+  color: #fff;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+/* New Subject inline UI */
+.new-subject-btn {
+  grid-column: 2 / 3;
+  background: transparent;
+  border: 2px solid #f4b942;
+  color: #f4b942;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.new-subject-btn:hover {
+  background: #f4b942;
+  color: #213f2e;
+}
+
+.new-subject-form {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.new-subject-form input,
+.new-subject-form select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: none;
+  background: #282a3d;
+  color: #fff;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.save-subject-btn {
+  background: #1f6b45;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-subject-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* File upload input */
+.file-input {
+  width: 100%;
+  background: #111;
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+/* Extract button */
+.extract-btn {
+  width: 100%;
+  background: #f4b942;
+  color: #000;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.extract-btn:hover {
+  background: #ffd463;
+}
+
+/* AI Estimator Card */
+.ai-estimator-card {
+  background: #212422;
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.ai-estimator-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.ai-estimator-card p {
+  color: #ddd;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.ai-estimator-card ul {
+  list-style-type: disc;
+  margin-left: 20px;
+  color: #aaa;
+}
+
+.ai-estimator-card li {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+/* Subject exam date marker */
+.subject-topics-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.subject-exam-date {
+  font-size: 0.85rem;
+  color: #a5c9a1;
+}
+
+/* Scrollbar for long topic lists */
+.card-body::-webkit-scrollbar {
+  width: 6px;
+}
+.card-body::-webkit-scrollbar-thumb {
+  background: #4d6b58;
+  border-radius: 4px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .make-schedule-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .study-topics-card {
+    max-height: none;
+  }
+}

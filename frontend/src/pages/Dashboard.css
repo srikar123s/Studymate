@@ -1,0 +1,218 @@
+@import '../styles/theme.css';
+
+/* Root */
+.dashboard-root {
+  background: var(--bg-light); /* from theme.css or define fallback */
+  min-height: 100vh;
+  padding: 22px 28px;
+  font-family: var(--font, 'Poppins', sans-serif);
+}
+
+/* Header is from Header component; keep spacing */
+.header-space { height: 64px; }
+
+/* Stats wrapper: large rounded container holding 4 stat cards */
+.stats-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid rgba(0,0,0,0.06);
+  align-items: center;
+}
+
+/* Upcoming exams mini-list */
+.upcoming-exams {
+  margin-top: 14px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.upcoming-title {
+  font-weight: 700;
+  color: #2f5d46;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.upcoming-list { list-style: none; padding: 0; margin: 0; }
+.upcoming-item {
+  display: grid;
+  grid-template-columns: 1fr 140px 120px 90px; /* Subject | Date | X/Y done | Days */
+  column-gap: 16px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(0,0,0,0.06);
+}
+.upcoming-item:last-child { border-bottom: none; }
+.upcoming-name { font-weight: 600; text-align: left; }
+.upcoming-date { color: #6b7280; font-size: 13px; text-align: center; }
+.upcoming-count { color: #374151; font-size: 12px; text-align: center; }
+.upcoming-days-badge {
+  background: #e8f5e9;
+  color: #1f6b45;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  justify-self: end; /* right align within last column */
+}
+
+@media (max-width: 600px) {
+  .upcoming-item {
+    grid-template-columns: 1fr 1fr; /* stack into two columns on small screens */
+    row-gap: 6px;
+  }
+  .upcoming-date, .upcoming-count, .upcoming-days-badge { justify-self: start; text-align: left; }
+  .upcoming-days-badge { justify-self: start; }
+}
+.upcoming-empty { color: #6b7280; font-size: 14px; }
+
+/* Individual stat-card style */
+.stat-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 12px;
+  color: white;
+  min-height: 88px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* left icon circle */
+.stat-left {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(255,255,255,0.08);
+  font-size:20px;
+}
+
+/* right column in the card */
+.stat-right .stat-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+.stat-right .stat-label {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top:6px;
+  font-weight:500;
+}
+
+/* Colors exactly like screenshot */
+.stat-card.total { background: linear-gradient(135deg,#1f6b45,#3aa77a); }
+.stat-card.completed { background: linear-gradient(135deg,#565a6a,#6f7482); }
+.stat-card.days { background: linear-gradient(135deg,#ffd166,#f2b63d); color:#333; }
+.stat-card.progress { background: linear-gradient(135deg,#9fc6e8,#7aaad0); color:#fff; }
+
+/* MAIN GRID: two columns — left wide, right narrow */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px; /* left flexible, right fixed */
+  gap: 22px;
+  margin-top: 24px;
+}
+
+/* LEFT COLUMN */
+.left-column .section-title {
+  font-weight: 600;
+  color: #2f5d46;
+  margin-bottom: 10px;
+}
+
+.plan-card {
+  background: linear-gradient(135deg,#1f6b45,#138155);
+  color: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  min-height: 180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.plan-empty { text-align:center; opacity:0.95; }
+.plan-empty .plan-icon { font-size:36px; margin-bottom:12px }
+
+/* RIGHT COLUMN - Tip + Quick Actions stacked */
+.right-column { display:flex; flex-direction:column; gap:14px; }
+
+.tip-card {
+  background: linear-gradient(135deg,#ffd166,#f2b63d);
+  border-radius: 12px;
+  padding: 18px;
+  color: #2f2f2f;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+.tip-title { font-weight:700; margin-bottom:6px; }
+.tip-body { font-size:14px; opacity:0.95; }
+
+/* Quick actions card sits below tip */
+.quick-actions-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 140px;
+  border: 1px solid rgba(0,0,0,0.06);
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+}
+
+.qa-title { font-size:12px; color:#9aa0a6; font-weight:600; }
+
+/* Outline Add Topics */
+.outline-btn {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 2px solid #1f6b45;
+  background: transparent;
+  color: #1f6b45;
+  font-weight:700;
+  cursor: pointer;
+}
+
+/* Generate Plan link style */
+.link-btn {
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  color: #1f6b45;
+  text-align:left;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* Ask AI link */
+.askai { margin-top: 8px; color:#1f6b45; font-weight:600; cursor:pointer; text-align:left; }
+
+/* Floating chat FAB */
+.chat-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffd166;
+  border: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  font-size: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1100px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .right-column { order: 2; }
+  .left-column { order: 1; }
+  .stats-wrapper { grid-template-columns: repeat(2,1fr); }
+}

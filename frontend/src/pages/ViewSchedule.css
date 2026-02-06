@@ -1,0 +1,90 @@
+.view-schedule {
+  padding: 2rem;
+  max-width: 1600px; /* Keep consistent width with/without events */
+  margin: 0 auto;    /* Center on page */
+}
+
+.view-schedule h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--text-color);
+  margin-bottom: 2rem;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.legend-item { font-size: 0.9rem; color: #374151; display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.1); }
+.legend-dot.planned { background: #e2e3ff; }
+.legend-dot.revision { background: #fff3cd; }
+.legend-dot.exam { background: #fde2e2; }
+.legend-dot.completed { background: #a5d6a7; }
+
+.schedule-container {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.calendar-container {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  height: 680px; /* Slightly taller per request */
+  min-width: 0;  /* Prevent grid child from forcing container to widen */
+}
+
+.checklist-container {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.checklist-container h3 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px dashed rgba(0,0,0,0.06);
+}
+
+.checklist-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+.checklist-item label {
+  flex: 1;
+}
+
+.checklist-item.completed label {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .schedule-container { grid-template-columns: 1fr; }
+  .calendar-container { height: 520px; }
+}
+
+/* Ensure calendar never forces horizontal growth due to long titles */
+.rbc-calendar { width: 100%; }
+.rbc-event { overflow: hidden; }
+.rbc-event-content {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
