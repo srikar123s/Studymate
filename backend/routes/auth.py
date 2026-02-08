@@ -1,7 +1,7 @@
 import uuid
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from app.core.database import get_db
+from ..core.database import get_db
 
 router = APIRouter()
 
@@ -39,7 +39,7 @@ def signup(user: UserSignup, db: dict = Depends(get_db)):
     return {"message": "Signup successful", "user_id": new_user_id}
 
 
-from app.core.security import create_access_token, verify_password
+from ..core.security import create_access_token, verify_password
 
 # ... existing code ...
 

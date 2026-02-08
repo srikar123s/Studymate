@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from typing import List, Dict, Optional
 import uuid
-from app.core.database import get_db
-from app.schemas.schemas import TopicCreate, Topic
+from ..core.database import get_db
+from ..schemas.schemas import TopicCreate, Topic
 
 router = APIRouter()
 

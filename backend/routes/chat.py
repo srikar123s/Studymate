@@ -6,7 +6,7 @@ from typing import List, Dict
 from datetime import datetime, timedelta
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
-from app.core.database import get_db
+from ..core.database import get_db
 
 # ------------------------------------------------------
 # 🧠 Setup logging

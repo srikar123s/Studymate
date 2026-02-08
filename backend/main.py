@@ -3,16 +3,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 import os
 from pathlib import Path
+
+# Load environment variables
 try:
-    # Load environment variables from backend/.env explicitly
     from dotenv import load_dotenv
     env_path = Path(__file__).resolve().parent / ".env"
     load_dotenv(dotenv_path=env_path, override=True)
 except Exception:
     pass
 
-# ✅ Import from correct folders
-from app.routes import auth, subjects, schedule, chat, ml, topics, profile
+# Import routers
+from .routes import auth, subjects, schedule, chat, ml, topics, profile
 
 app = FastAPI(
     title="Smart Study Planner API",
@@ -20,7 +21,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# CORS middleware configuration
+# ---------------- CORS ----------------
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -28,26 +29,38 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "http://localhost:3001",
         "http://127.0.0.1:3001",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Create static directory for file uploads
-uploads_dir = "app/static/uploads"
-os.makedirs(uploads_dir, exist_ok=True)
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
+# ---------------- Static Files ----------------
+BASE_DIR = Path(__file__).resolve().parent
+static_dir = BASE_DIR / "static"
+os.makedirs(static_dir, exist_ok=True)
 
-# Include API routers
+app.mount(
+    "/static",
+    StaticFiles(directory=str(static_dir)),
+    name="static"
+)
+
+# ---------------- Routers ----------------
 app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
 app.include_router(subjects.router, prefix="/api/subjects", tags=["Subjects"])
 app.include_router(schedule.router, prefix="/api/schedule", tags=["Schedule"])
 app.include_router(chat.router, prefix="/api/chat", tags=["Chat"])
-app.include_router(ml.router, prefix="/api/ml", tags=["Machine Learning"])
+
+# IMPORTANT: ml.router already has /api/ml prefix inside ml.py
+app.include_router(ml.router)
+
 app.include_router(topics.router, prefix="/api/topics", tags=["Topics"])
 app.include_router(profile.router, prefix="/api/profile", tags=["Profile"])
 
+# ---------------- Health & Root ----------------
 @app.get("/", tags=["Root"])
 def read_root():
     return {"message": "Welcome to the Smart Study Planner API"}

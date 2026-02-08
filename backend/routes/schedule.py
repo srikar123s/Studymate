@@ -2,7 +2,7 @@ import uuid
 from typing import List, Optional, Dict
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from app.core.database import get_db
+from ..core.database import get_db
 from datetime import datetime, timedelta
 
 router = APIRouter()

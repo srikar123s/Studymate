@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 from typing import Optional
 from jose import jwt
-from app.core.config import settings
+from .config import settings
 
 # Instead of hashing, just return the password as-is
 def get_password_hash(password: str) -> str:

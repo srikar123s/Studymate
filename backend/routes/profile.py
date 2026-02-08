@@ -1,7 +1,7 @@
 from typing import Optional, Dict, Any
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from app.core.database import get_db
+from ..core.database import get_db
 
 router = APIRouter()
 

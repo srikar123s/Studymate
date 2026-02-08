@@ -5,7 +5,7 @@ from sqlalchemy import Column, Integer, String, DateTime, Float, Boolean, Text, 
 from sqlalchemy.sql import func
 from sqlalchemy. orm import relationship
 from sqlalchemy import Sequence
-from app.core.database import Base
+from ..core.database import Base
 
 def generate_uuid():
     return str(uuid.uuid4())

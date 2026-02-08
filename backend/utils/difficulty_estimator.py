@@ -1,53 +1,52 @@
 """
 Topic Difficulty Estimator utility
 
-This module exposes a predict_difficulty(topic: str) -> str function for internal usage
-by the /api/ml endpoints. It also includes a tiny FastAPI app for standalone testing,
-but in the main project the function is consumed by app.routes.ml.
+Exposes:
+    predict_difficulty(topic: str) -> str
 """
 
 from pathlib import Path
-from fastapi import FastAPI, Query
 import joblib
 
-# Standalone test app (not mounted into main API)
-app = FastAPI(title="Topic Difficulty Estimator")
+# Resolve paths relative to this file
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR.parent / "difficulty_model.pkl"
+VECTORIZER_PATH = BASE_DIR / "vectorizer.pkl"
 
-# Resolve model paths relative to this file for portability
-_BASE = Path(__file__).resolve().parent
-_MODEL_PATH = _BASE / "difficulty_model.pkl"
-_VECTORIZER_PATH = _BASE / "vectorizer.pkl"
-
-# Lazy-loaded globals
 _MODEL = None
 _VECTORIZER = None
 
 
 def _ensure_loaded():
+    """Load model and vectorizer once (lazy loading)."""
     global _MODEL, _VECTORIZER
+
     if _MODEL is not None and _VECTORIZER is not None:
         return
-    _MODEL = joblib.load(str(_MODEL_PATH))
-    _VECTORIZER = joblib.load(str(_VECTORIZER_PATH))
+
+    if not MODEL_PATH.exists():
+        raise RuntimeError(f"Difficulty model not found at: {MODEL_PATH}")
+
+    if not VECTORIZER_PATH.exists():
+        raise RuntimeError(f"Vectorizer not found at: {VECTORIZER_PATH}")
+
+    _MODEL = joblib.load(MODEL_PATH)
+    _VECTORIZER = joblib.load(VECTORIZER_PATH)
 
 
 def predict_difficulty(topic: str) -> str:
-    """Return difficulty label ('easy' | 'medium' | 'hard') for a given topic string."""
+    """
+    Predict difficulty level for a topic.
+
+    Returns:
+        "easy" | "medium" | "hard"
+    """
     if not topic or not str(topic).strip():
         return "medium"
+
     _ensure_loaded()
-    X_new = _VECTORIZER.transform([str(topic)])
-    pred = _MODEL.predict(X_new)[0]
-    return str(pred).lower()
 
+    X = _VECTORIZER.transform([str(topic)])
+    prediction = _MODEL.predict(X)[0]
 
-# Standalone test endpoints (only active if running this module separately)
-@app.get("/")
-def home():
-    return {"message": "Welcome to the Topic Difficulty Estimator API"}
-
-
-@app.get("/predict_difficulty")
-def predict_difficulty_endpoint(topic: str = Query(..., description="Enter a topic name")):
-    label = predict_difficulty(topic)
-    return {"topic": topic, "predicted_difficulty": label}
+    return str(prediction).lower()

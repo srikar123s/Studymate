@@ -1,69 +1,108 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from pydantic import BaseModel
 from typing import List
-import shutil
-from app.utils.ocr import extract_text_from_image
-from app.utils.topic_extractor import extract_topics_from_text
-from app.utils.difficulty_estimator import predict_difficulty
+import tempfile
+import os
+import logging
 
-router = APIRouter()
+from ..utils.ocr import extract_text_from_image
+from ..utils.topic_extractor import extract_topics_from_text
+from ..utils.difficulty_estimator import predict_difficulty
+
+router = APIRouter(
+    prefix="/api/ml",
+    tags=["ML"]
+)
+
+logging.basicConfig(level=logging.INFO)
+
+
+# ----------- Schemas -----------
 
 class TextData(BaseModel):
     text: str
+
 
 class Topic(BaseModel):
     name: str
     difficulty: str
 
+
 class TopicsResponse(BaseModel):
     topics: List[Topic]
+
+
+# ----------- OCR Endpoint -----------
 
 @router.post("/ocr", response_model=TextData)
 async def perform_ocr(file: UploadFile = File(...)):
     """
-    Accepts an uploaded file (image or PDF) and performs OCR to extract raw text.
+    Accepts an uploaded IMAGE file and performs OCR.
+    Returns empty text if OCR yields nothing.
     """
-    temp_file_path = f"temp_{file.filename}"
+
+    if not file.content_type.startswith("image/"):
+        raise HTTPException(
+            status_code=400,
+            detail="Only image files are supported for OCR"
+        )
+
+    suffix = os.path.splitext(file.filename)[1] or ".png"
+
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+        tmp_path = tmp.name
+        file.file.seek(0)
+        tmp.write(file.file.read())
+
     try:
-        with open(temp_file_path, "wb") as buffer:
-            shutil.copyfileobj(file.file, buffer)
-        
-        # This function should now ONLY return the extracted text string
-        text = extract_text_from_image(temp_file_path)
-        
-        if not text:
-            raise HTTPException(status_code=400, detail="Could not extract text from the file.")
-            
-        return {"text": text}
+        logging.info(f"OCR started for file: {file.filename}")
+        text = extract_text_from_image(tmp_path)
+        return {"text": text or ""}
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"An error occurred during OCR processing: {str(e)}")
+        logging.error(f"OCR failed: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail="An error occurred during OCR processing"
+        )
     finally:
-        import os
-        if os.path.exists(temp_file_path):
-            os.remove(temp_file_path)
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+
+
+# ----------- Difficulty Estimation -----------
 
 @router.post("/estimate-difficulty", response_model=TopicsResponse)
 async def estimate_difficulty_from_text(data: TextData):
     """
-    Accepts a block of text, extracts topics from it, and estimates their difficulty.
-    This single endpoint now replaces the old logic.
+    Extract topics from text and estimate difficulty for each.
     """
-    try:
-        # This function should take raw text and return a list of topic strings
-        topic_strings = extract_topics_from_text(data.text)
-        
-        if not topic_strings:
-            raise HTTPException(status_code=400, detail="No topics could be extracted from the text.")
 
-        # Estimate difficulty for each topic using a lightweight ML model
-        estimated_topics = []
+    try:
+        topic_strings = extract_topics_from_text(data.text)
+
+        if not topic_strings:
+            return {"topics": []}
+
+        estimated_topics: List[Topic] = []
+
         for topic in topic_strings:
             try:
-                diff = predict_difficulty(topic)  # returns 'easy' | 'medium' | 'hard'
-            except Exception:
-                diff = "medium"
-            estimated_topics.append({"name": topic, "difficulty": diff})
-        
+                difficulty = predict_difficulty(topic)
+            except Exception as e:
+                logging.warning(f"Difficulty prediction failed for '{topic}': {e}")
+                difficulty = "medium"
+
+            estimated_topics.append(
+                Topic(name=topic, difficulty=difficulty)
+            )
+
         return {"topics": estimated_topics}
+
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"An error occurred during topic extraction: {str(e)}")
+        logging.error(f"Topic extraction failed: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail="An error occurred during topic extraction"
+        )

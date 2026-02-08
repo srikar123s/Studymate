@@ -1,5 +1,5 @@
 import uuid
-from app.core.security import get_password_hash
+from ..core.security import get_password_hash
 
 def get_user_by_email(db: dict, email: str):
     for user_id, user in db["users"].items():

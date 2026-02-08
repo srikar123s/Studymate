@@ -398,6 +398,15 @@
   margin-bottom: 10px;
 }
 
+/* Inline actions inside extract-card */
+.inline-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
 /* Extract button */
 .extract-btn {
   width: 100%;
@@ -474,4 +483,105 @@
   .study-topics-card {
     max-height: none;
   }
+}
+
+/* Right panel layout and cards used in MakeSchedule.jsx */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  color: #213f2e;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.help-text {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.upload-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.primary-btn {
+  background: #1f6b45;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 2px solid #1f6b45;
+  color: #1f6b45;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background: #1f6b45;
+  color: #fff;
+}
+
+.subject-topics-block {
+  margin-bottom: 16px;
+}
+
+/* Difficulty selectors */
+.difficulty-select {
+  background: #282a3d;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.difficulty-pill {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.difficulty-pill.easy {
+  background: #daf5e9;
+  color: #136b3a;
+  border-color: #136b3a;
+}
+
+.difficulty-pill.medium {
+  background: #fff3cd;
+  color: #7a5a00;
+  border-color: #7a5a00;
+}
+
+.difficulty-pill.hard {
+  background: #fde2e2;
+  color: #a12828;
+  border-color: #a12828;
 }
